@@ -1,0 +1,9 @@
+{
+    "last_username": "",
+    "remember_me": false,
+    "theme": "light",
+    "download_path": "./data/reports",
+    "signed_path": "./data/signed",
+    "upload_path": "./data/upload",
+    "browser": "edge"
+}
