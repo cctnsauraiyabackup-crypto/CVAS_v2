@@ -2663,24 +2663,25 @@ class UploadManager:
                     job_id=job_id,
                     remarks=error_message
                 )
-            if error_callback:
-                error_callback(
-                    f"{certificate_no}: {error_message}"
-                )
 
-            # Session खत्म होने पर बाकी records process नहीं होंगे
-            if (
-                "session expired"
-                in error_message.lower()
-                or "session expire"
-                in error_message.lower()
-            ):
                 if error_callback:
                     error_callback(
-                        "CCTNS session समाप्त है। "
-                        "बाकी jobs अगली run में resume होंगी।"
+                        f"{certificate_no}: {error_message}"
                     )
-                break
+
+                # Session खत्म होने पर बाकी records process नहीं होंगे
+                if (
+                    "session expired"
+                    in error_message.lower()
+                    or "session expire"
+                    in error_message.lower()
+                ):
+                    if error_callback:
+                        error_callback(
+                            "CCTNS session समाप्त है। "
+                            "बाकी jobs अगली run में resume होंगी।"
+                        )
+                    break
 
             # अगली job से पहले pending list restore का प्रयास
             try:
@@ -2694,16 +2695,16 @@ class UploadManager:
             except Exception:
                 pass
 
-        if progress_callback:
-            progress_callback(
-                int(
-                    (index / total) * 100
+            if progress_callback:
+                progress_callback(
+                    int(
+                        (index / total) * 100
+                    )
                 )
-            )
 
-        time.sleep(
-            1.5
-        )
+            time.sleep(
+                1.5
+            )
 
         if message_callback:
             message_callback(
